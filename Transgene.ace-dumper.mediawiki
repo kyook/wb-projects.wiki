@@ -35,7 +35,7 @@ this function is needed to deal with duplicate transgene objects, in some cases,
 * All curators that annotate their data type with transgenes will need to run a validation script before the citace dump to make sure any merging did not delete an object in their OA
 * the dump script should not dump objects that have been merged into other objects.
 
-==2012-07 for WS234==  
+==2012-07 WS234==  
 Cron job dumps tables every Wednesday at 4am to,br/>
 /home/acedb/public_html/karen/   which is symlinked to original folders on tazendra :<br/> 
 transgene.ace -> /home/acedb/karen/transgene/transgene.ace
@@ -45,7 +45,7 @@ One cronjob on spica:<br/>
 0 8 * * thu /home/citace/cronjobs/getPhenoteTransgene.pl <br/>
 puts  6 files at  /home/citace/Data_for_citace/Data_from_Karen <br/>
 
-==for WS219==
+==WS219==
 on tazendra /home/acedb/wen/phenote_transgene/transgene_dump_ace.pl<br/>
 changing cron job for dump to Wednesday morning. Pick up by spica still on Thursday at 8.<br/>
 dumps transgene postgres table on a weekly cron job, every Thursday morning at 6:00 am and deposits file on citace<br/>
