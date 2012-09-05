@@ -1,4 +1,7 @@
-== Updated Model  03 March 2011 ==
+= Updates to Model= 
+==WS234==
+Public_name tag added. Transgenes will be assigned sequential WBTransgeneIDs 8-digits 
+==03 March 2011 ==
  ?Transgene      Summary UNIQUE ?Text                                 //concise genomic description of the transgene
                 Synonym ?Text                                        //for alternative names 
                 Promoter                                             //new tag for subtags
