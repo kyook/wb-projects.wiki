@@ -1,0 +1,65 @@
+[[Transgene Model]]\\
+[[Transgene First Pass]]\\
+[[Transgene Curation-OA]]\\
+[[Transgene.ace dumper]]\\
+[[Changes to Transgenes tables, OA and .ace dumper]]\\
+
+
+==Scripts==
+[[update_textpreso_transgene.pl]]\\
+/postgres/work/pgpopulation/textpresso/transgene/update_textpreso_transgene.pl*	
+- populates postgres with the results of Arun's transgene pattern matching script //track down this script???//
+\\- adds new Is/In transgenes and new paper connections to pre-existing ones. 
+\\Input:  C.elegans corpus
+\\Input: /home/postgres/work/pgpopulation/textpresso/transgene/Obsolete.Tg.txt  (no longer needed with switch to OA)
+\\Note: Obsolete.Tg.txt  was manually edited to store false transgene objects and paper connections that were picked up by Arun's pattern matching scripts. Obsolete objects are now tagged as 'Fails' so they will not be entered into the transgene table again as they will always be picked up by Arun's script. 
+\\Output: postgres transgene table	
+\\Runs: every morning, 4am; the textpresso transgene table is wiped clean during each run and repopulated
+\\Written by: Juancarlos
+
+<Arun's script >	
+\\What: Uses pattern matching to find all Is, In, transgene names, and paper
+\\Input:  C.elegans corpus
+\\Output: http://textpresso-dev.caltech.edu/transgene/
+\\Written by: Arun
+
+<Arun's other script> that includes Ex and genomic expressions
+\\What:  finds all Is, In, and Ex expressions plus any possible genomic expression following the transgene regular expression name	
+\\Input:  C.elegans corpus	 
+\\Output: transgenes_in_regular_papers.out and transgenes_summary.out
+\\Runs: manually
+\\Written by: Arun
+
+[[getNewTg.pl]]  /home/citpub/Karen/TgSummary/getNewTg.pl	
+\\What: Parses output of transgenes_summary to display only those transgenes that do not exist in WS216 and displays ones that have more than one reference.  All new entries will get assigned curator "Arun" and can be retrieved that way	
+\\Input 1: WSTg.ace lists all transgenes already in WormBase
+\\Input 2: transgenes_summary.out output file from Textpresso"	
+\\Output1: NewTg.txt (all new Ex lines not in WS216.) 
+\\Output2: NewTgHighPriority.txt (all new Ex lines that has at least 2 paper entry.)	
+\\Runs: manually	
+\\Written by: Wen
+			
+\\[[transgene_dump_ace.pl]]	-> /home/acedb/wen/phenote_transgene/transgene_dump_ace.pl	
+\\What: dumps all data in transgene postgres table into a .ace file from the phenote table (switching to the OA for WS220)
+\\Input: transgene phenote tables
+\\Output: /home/acedb/wen/phenote_transgene/transgene.ace.20080917 
+\\Output copy: home/citace/Data_for_citace/Data_from_Karen on citace	
+\\Runs: every Thursday at 4am	
+\\Written: Juancarlos
+
+==Interaction with other datatype pipelines==
+Transgenes are used by other datatypes:  Gene_regulation, Overexpression Phenotype, Interactions, Expr_pattern
+
+For all datatypes, requests for transgene names are made to the transgene curator or curators can create transgenes through the transgene OA themselves. 
+
+Gene_regulation: \\
+The gene regulation curator can create new transgenes or request them from the transgene curator//
+
+Overexpression Phenotype: \\
+Transgenes are created by the phenotype curator\\//
+
+Interaction; \\
+Transgenes can be created by the interaction curator\\
+
+Expr_pattern: \\
+If a transgene does not already exist for a given expression pattern, the curator 'creates' one by filling in the transgene details in the reporter gene field of the exprpat OA. A script is run that looks for lines in the exprpat OA where the reporter gene field is filled and the transgene field is empty. The script populates the transgene OA with wbpaper, exprpat curator, transgene ID, synonym (Expr###_Ex, corresponding to the exprpatID), and remark (reporter gene text). The transgene curator needs to visit the new line in the transgene OA to assign a public_name to the construct as well as all other relevant info. A remapping script should be run by the exprpat curator to synchronize transgene ID with the object in the exprpat OA and exprpat.ace dump for each data dump. 
