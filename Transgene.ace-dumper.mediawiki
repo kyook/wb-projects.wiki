@@ -45,6 +45,11 @@ One cronjob on spica:<br/>
 0 8 * * thu /home/citace/cronjobs/getPhenoteTransgene.pl <br/>
 puts  6 files at  /home/citace/Data_for_citace/Data_from_Karen <br/>
 
+==2012-06==
+*change dump cron job to Wed morning, spica still calls it at 8am on Thursday
+*fix source of allele codes for obo_laboratory, URL for the lab-allele designations
+http://www.cbs.umn.edu/cgc/lab-allele Juancarlos will parse out the page and create a local copy.  A cron job will compare the page to the local copy, if the page is altered in format the table will revert to the local copy.
+
 ==WS219==
 on tazendra /home/acedb/wen/phenote_transgene/transgene_dump_ace.pl<br/>
 changing cron job for dump to Wednesday morning. Pick up by spica still on Thursday at 8.<br/>
