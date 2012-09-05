@@ -1,0 +1,115 @@
+[[Transgene Model]]\\
+[[Transgene First Pass]]\\
+[[Transgene Curation-OA]]\\
+[[Transgene.ace dumper]]\\
+
+
+The new transgene model is [[Transgene Model]]\\
+
+===Changes to data in the transgene tables===
+**Remove all values of 'not_integrated' from the 'Integrated_by' table**\\
+* //There are 2951, but it should be fine through the future OA in invisible mode. (in batches)//
+** ok, I will do this by hand
+*** //Sounds good, let me know when it's done so I can delete the option from the dropdown -- J//
+****It is done.
+
+===Changes to the OA===
+(I will also add these to the notes to the [[Transgene Curation-OA]])\\
+
+**1. Change the 'Rescues' field to a variation list, not gene list and move to top of tab 2**\\
+*//There are 33 genes that you'd have to change, you'd have to remove them, then change the type to variation, and then you could add them again.//
+**just get rid of them (it is fine that they are stored in a backup). I will start from scratch from now on with variations.
+* //I can easily delete them from the datatable and the history table, if
+that's what you want (please confirm)//
+** Consider it confirmed
+
+**2. change "Location" to "Laboratory" with corresponding changes in the dumper**\\
+* //You mean the Label and the .ace tag ?  When should we do that, I mean, it will go in before the next upload ? //
+** yes
+* //Or do we need model approval first ?  //
+** It has already been approved (in fact it was approved many times, but it will be part of WS227.
+* //I'll be glad to change the postgres table name (but would rather do it all at once).//
+** Now is the time to do it all at once.
+* //Ok, will do.  (would be good to have this all in one wiki, so I don't
+lose track of what you gave the go-ahead to do, and what's still back
+and forth questions)//
+** okay, it's on the wiki now. 
+*//Also, where's the dumper ?//
+** /home/acedb/wen/phenote_transgene/transgene_dump_ace.pl    --you can also see [[Transgene.ace dumper]]
+
+**3. Change "Integrated_by" to "Integration_method"**\\
+*//OA Label + .ace tag ?//
+** yes, both
+* //Will do in future OA//
+
+**4. Remove the value "not_integrated from the drop down list"**\\
+*//Once you remove the data we can do it, once removed you won't be able to query it.//
+**I won't need to query it as it is a value that is based on the 'Ex' in the name of the transgene, so I can query all 'Extrachromosomal' by virtue of the transgene name.
+*//You'll need to query it to remove the 2951, let me know when you're
+done.//
+
+**5. Add values of "MMS mutagenesis" and "Single copy insertion" to the drop down list for  'Integration_method'**\\
+*//We can do that. (make sure the case is correct)//
+**Case is now correct.
+*//Ok//
+
+**6. Add a field 'Reporter type' with a drop down list containing values "Transcriptional fusion" and "Translational fusion" add field to bottom of tab 1 above 'Remark', which will also move to tab 1**\\
+*//We'll do that (a wiki would be good, the models wiki doesn't have all these changes)//
+**The new models does.  The line is 'Reporter_type' ?Text
+*//Sorry, I meant a wiki on these proposed changes.  Also, confirm case, but will assume it's correct.//
+**the cases are correct. 
+
+**7. Add Person evidence multi-ontology field to tab three below paper**\\
+* //Same//
+** Shoot, you are right,  please add it, don't dump it yet,  and I will request it from Paul.
+*// will do (all together when all is clear)//
+
+**8. Move Remark field to bottom of tab one below 'Reporter_type'**\\
+* //We can do this now, but I'm hoping the future OA will finally be approved so I don't have to make all these changes in two places.//
+** I approve the new fOA.
+*//Yay !  <party hat>//
+
+**9. Remove 'Picture' delete table in terms of transgene**\\
+**10. Remove 'Movie' delete table in terms of transgene**\\
+* //Easy to do, let me know when we can do it.//
+** anytime, there are no values in these tables for transgenes.
+*//Will do (all together)//
+
+===Changes to the dumper===
+**1. Dump values from the Rescues table as 'Rescue   "WBVariationXXX"'**\\
+* //So no change because the data would already be as WBVariationXXX ?//
+** Correct, if that's how it works.
+*//ok.  added trp_rescues it wasn't being dumped//
+
+**2. When the transgene name contains the regex of (letters)Ex(numbers) or WBPaper#_Ex(numbers) dump out the line 'Extrachromosomal'**\\
+* //Tag only, no data ?//
+** Yes, tag only
+*//ok//
+
+**3. When 'Integration_method' is not null, dump out the line 'Integrated' along with the line for the value for example 'Integration_method' "MMS mutagenesis"**\\
+* //So Integration_method stays the same, but there's an extra line that is a tag only ``Integrated'' ?//
+** Yes.
+***//done//
+
+**4. Dump out Reporter_type**\\
+* //ok.  done//
+
+**5. Dump 'Species' based on WBGene values from 'Driven_by_gene' or 'Reporter_gene'**\\
+* //I don't follow.//
+** All WB genes should have species info attached to them. 
+*//I don't think we store that in postgres, if we do I don't know where.
+I'd need to know where to get that, the script that updates general
+data based on WS updates hasn't worked in a year (although no one has
+complained), and it's super-painful to debug because the manual always
+works and cronjob never works, and they both take 26 hours to run.//
+**I want that info used to assign the species value to these transgenes. Since genes
+can be assigned to a transgene through the driven_by field or the
+reporter_gene field, these values should be used to 'look up' species
+info, there may be cases when more than one species value should get
+assigned.  I don't know where you keep wbgene info, it could be that I
+need to grab that info for an OA obo.
+*//That'd be good.  In that sense, if you didn't mind also getting
+sequence name and sequence protein and blah blah blah, that'd be great
+since the automated script doesn't work (we'd have to talk about it,
+possibly with Kimberly too)//
+**ok, I think this may end up being a longer term thing.  If we can't solve this during Kimberly's visit, then make no changes to the species field or dump script for it.  We will revisit this later. I don't want to hold up the rest of the fixes, as they should be straight forward and I've already been slow getting all of these things compiled for you to do in one go.  This is the same thought for the person field.  If it can just be added to the OA, we can deal with any other changes later.  
