@@ -62,4 +62,10 @@ Interaction; \\
 Transgenes can be created by the interaction curator\\
 
 Expr_pattern: \\
-If a transgene does not already exist for a given expression pattern, the curator 'creates' one by filling in the transgene details in the reporter gene field of the exprpat OA. A script is run that looks for lines in the exprpat OA where the reporter gene field is filled and the transgene field is empty. The script populates the transgene OA with wbpaper, exprpat curator, transgene ID, synonym (Expr###_Ex, corresponding to the exprpatID), and remark (reporter gene text). The transgene curator needs to visit the new line in the transgene OA to assign a public_name to the construct as well as other relevant info. If the transgene already exists under a different name the transgene curator needs to merge the objects with the merge into function.
+The expression pattern curator requires many transgene objects to be created on the fly.  Rather than impeding the curation flow, when the expression pattern curator needs a transgene that has not been created already, they enter the relavant information for the transgene in their Reporter gene text box.  A script that is manually run will check for lines that have text in the reporter gene field and missing a value in the transgene field.  This script will create a new object in the transgene OA containing with the corresponding paper id, expression curator as curator, and the remark field populated with the reporter gene text. A synonym will be created based on the expression pattern value with an appended _Ex. This temporary name will be deposited in the synonym field of the transgene OA for that newly created object. See this wiki page for more information: http://wiki.wormbase.org/index.php/Expression_Pattern#Exporting_Reporter_Gene_description_from_Expr_pattern_OA_to_Transgene_OA
+
+The transgene curator needs to 
+*verify that the object created by the expression pattern curator is not a duplicate transgene, if it is a duplicate, the transgene curator will merge the transgene into the preexisting one, this will make the new transgene invalid its information will not be dumped. The new transgene ID and other synonyms will be pipe added to the synonym list of the pre-existing object
+*assign a public name if it exists or if needed
+*fill in all other relevant information
+
