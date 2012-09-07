@@ -35,6 +35,25 @@ this function is needed to deal with duplicate transgene objects, in some cases,
 * All curators that annotate their data type with transgenes will need to run a validation script before the citace dump to make sure any merging did not delete an object in their OA
 * the dump script should not dump objects that have been merged into other objects.
 
+====Implementing WBTransgeneIDs====
+*Move all current transgene names to Public_name tables (trp_name)
+ create new public name field / table :
+ /home/postgres/work/pgpopulation/transgene/20120826_publicname_mergedinto/create_datatype_tables.pl  
+ backup trp_name and copy to new trp_publicname
+  psql testdb 
+  COPY trp_name TO '/home/postgres/work/pgpopulation/transgene/20120826_publicname_mergedinto/trp_name.pg 
+  COPY trp_name_hst TO '/home/postgres/work/pgpopulation/transgene/20120826_publicname_mergedinto/trp_name_hst.pg  
+  COPY trp_publicname FROM '/home/postgres/work/pgpopulation/transgene/20120826_publicname_mergedinto/trp_name.pg 
+  COPY trp_publicname_hst FROM '/home/postgres/work/pgpopulation/transgene/20120826_publicname_mergedinto/trp_name_hst.pg 
+*Generate transgene IDs for trp_name :
+ /home/postgres/work/pgpopulation/transgene/20120826_publicname_mergedinto/generateTransgeneIDs.pl 
+*Transfer other OA data from names to IDs :
+ /home/postgres/work/pgpopulation/transgene/20120826_publicname_mergedinto/transferOaTransgenes.pl
+*Transfer the dumper package to :
+ /home/postgres/work/citace_upload/transgene/get_transgene_ace.pm
+*Transfer to tazendra, from mangolassi sandbox, the new version of
+  /home/postgres/work/pgpopulation/transgene/20120127_expr_to_transgene/transfer_expr_to_transgene.pl
+ 
 ==2012-07 WS234==  
 Cron job dumps tables every Wednesday at 4am to,br/>
 /home/acedb/public_html/karen/   which is symlinked to original folders on tazendra :<br/> 
