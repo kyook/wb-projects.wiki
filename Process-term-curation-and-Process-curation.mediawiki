@@ -33,6 +33,7 @@ TAB1
 *Gene -- pro_wbgene -- pro_paper #evidence-- '''Gene''' -- multi-ontology, autocomplete (public_name); term info-name, WBGeneID, WBProcess, WBPaper
 *Phenotype -- pro_phenotype -- '''Phenotype''' --pro_paper #evidence-- multi-ontology, autocomplete (name and syn); term info -description
 *Molecule  -- pro_molecule -- '''Molecule''' -- pro_paper #evidence -- multi-ontology  autocomplete (name and syn);term info-molecule ID, name, syn
+*Sentence --<postgres table>--'''Sentence''' autofilled from [grab file from textpresso -Yuling will give the path], concatenate sentences for each paper and display in the term info
 
 TAB2
 *Anatomy_term -- pro_anatomy -- '''Anatomy_term''' -- pro_paper #evidence-- multi-ontology autocomplete on name; term info- name, WBbt ID, store ID
