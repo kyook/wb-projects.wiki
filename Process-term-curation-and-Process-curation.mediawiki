@@ -33,7 +33,7 @@ TAB1
 *Gene -- pro_wbgene -- pro_paper #evidence-- '''Gene''' -- multi-ontology, autocomplete (public_name); term info-name, WBGeneID, WBProcess, WBPaper
 *Phenotype -- pro_phenotype -- '''Phenotype''' --pro_paper #evidence-- multi-ontology, autocomplete (name and syn); term info -description
 *Molecule  -- pro_molecule -- '''Molecule''' -- pro_paper #evidence -- multi-ontology  autocomplete (name and syn);term info-molecule ID, name, syn
-*Sentence --pro_sentid--'''Sentence''' from http://131.215.52.209/karen/rank_paper_fullpaper_filtered (concatenate sentences for each paper keyed off WBPaper and MolID, with terminfo showing combined sentences- start each line with paper section, when loading sentences, attach curator 'Yuling', and populate pro_paper)
+*Sentence --pro_sentid--'''Sentence''' from http://131.215.52.209/karen/rank_paper_fullpaper_filtered (concatenate sentences for each paper keyed off WBPaper and MolID, with terminfo showing combined sentences- start each line with paper section, duplicate sentences for the same key get hashed out, WBPaper is added to pro_paper, curator 'Yuling' populates pro_cur)
 *False positive --pro_falsepositive--toggle
 
 TAB2
