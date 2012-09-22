@@ -33,8 +33,8 @@ TAB1
 *Gene -- pro_wbgene -- pro_paper #evidence-- '''Gene''' -- multi-ontology, autocomplete (public_name); term info-name, WBGeneID, WBProcess, WBPaper
 *Phenotype -- pro_phenotype -- '''Phenotype''' --pro_paper #evidence-- multi-ontology, autocomplete (name and syn); term info -description
 *Molecule  -- pro_molecule -- '''Molecule''' -- pro_paper #evidence -- multi-ontology  autocomplete (name and syn);term info-molecule ID, name, syn
-*Sentence --<postgres table?>--'''Sentence''' from http://131.215.52.209/karen/rank_paper_fullpaper_filtered (concatenate sentences for each paper keyed off WBPaper and MolID, with terminfo showing combined sentences- start each line with paper section, when loading sentences, attach curator 'Yuling')
-*False positive -toggle
+*Sentence --pro_sentid--'''Sentence''' from http://131.215.52.209/karen/rank_paper_fullpaper_filtered (concatenate sentences for each paper keyed off WBPaper and MolID, with terminfo showing combined sentences- start each line with paper section, when loading sentences, attach curator 'Yuling')
+*False positive --pro_falsepositive--toggle
 
 TAB2
 *Anatomy_term -- pro_anatomy -- '''Anatomy_term''' -- pro_paper #evidence-- multi-ontology autocomplete on name; term info- name, WBbt ID, store ID
@@ -61,10 +61,10 @@ Changes to the OA
 *uploading of sentences from textpresso http://131.215.52.209/karen/rank_paper_fullpaper_filtered
 *script will load new sentences (skips any paper-molecule that already exists) when launched manually (this is not on a cron job)
 
-Changes to the dumper module to not dump lines where curator is Yuling: 
+Changes to the dumper module to not dump lines where curator is Yuling or the line is false positive: 
 from :
  if ( $flag eq 'all' ) { $result = $dbh->prepare( "SELECT * FROM pro_process;" ); }
    else {  $result = $dbh->prepare( "SELECT * FROM pro_process WHERE pro_process ~ '$flag';" ); }
 to :
-  if ( $flag eq 'all' ) { $result = $dbh->prepare( "SELECT * FROM pro_process WHERE joinkey NOT IN (SELECT joinkey FROM pro_curator WHERE pro_curator = 'WBPerson11187');" ); }
-    else {  $result = $dbh->prepare( "SELECT * FROM pro_process WHERE pro_process ~ '$flag' AND joinkey NOT IN (SELECT joinkey FROM pro_curator WHERE pro_curator = 'WBPerson11187');" ); }
+  if ( $flag eq 'all' ) { $result = $dbh->prepare( "SELECT * FROM pro_process WHERE joinkey NOT IN (SELECT joinkey FROM pro_falsepositive) AND joinkey NOT IN (SELECT joinkey FROM pro_curator WHERE pro_curator = 'WBPerson11187');" ); }
+    else {  $result = $dbh->prepare( "SELECT * FROM pro_process WHERE pro_process ~ '$flag' AND joinkey NOT IN (SELECT joinkey FROM pro_falsepositive) AND joinkey NOT IN (SELECT joinkey FROM pro_curator WHERE pro_curator = 'WBPerson11187');" ); }
