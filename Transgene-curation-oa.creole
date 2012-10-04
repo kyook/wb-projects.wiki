@@ -21,7 +21,9 @@ Criteria for getting a new WBTransgeneID are as follows:
 * The transgene object/PGID is NOT flagged as FAIL 
 
 
-The script = assign_transgene_IDs.pl\\
+The script = \\
+0 4 * * * /home/acedb/karen/transgene/assign_transgene_IDs.pl\\
+If it shouldn't run, log on to tazendra as acedb and comment it out.
 
 ----
 
