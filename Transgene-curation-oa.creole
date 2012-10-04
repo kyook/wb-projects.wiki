@@ -1,34 +1,15 @@
 Transgene postgres tables: 
 
-trp_name\\
-trp_public_name\\
-trp_synonym\\
-trp_summary\\
-trp_driven_by_gene\\
-trp_reporter_product\\
-trp_other_reporter\\
-trp_gene\\
-trp_integration_method\\
-trp_particle_bombardment\\
-trp_strain\\
-trp_map\\
-trp_map_person\\
-trp_map_paper\\
-trp_marker_for\\
-trp_paper\\
-trp_person\\
-trp_reporter_type\\
-trp_rescues\\
-trp_remark\\
-trp_species\\
-trp_driven_by_construct\\
-trp_movie\\
-trp_picture\\
-trp_laboratory\\	
+| trp_name| trp_public_name | trp_synonym | trp_summary |
+| trp_driven_by_gene | trp_reporter_product | trp_other_reporter | trp_gene |
+| trp_integration_method | trp_particle_bombardment | trp_strain | trp_map |
+| trp_map_person | trp_map_paper | trp_marker_for | trp_paper |
+| trp_person | trp_reporter_type | trp_rescues | trp_remark |
+| trp_species | trp_driven_by_construct | trp_movie | trp_picture 
+| trp_laboratory	
 
 not dumped:\\
-trp_coinjection\\
-clone\\
+trp_coinjection\\ trp_clone\\
 
 ===Changes to transgene curation 10/3/12===
 Request for a nightly cron job to assign new WBTransgeneIDs
@@ -38,6 +19,18 @@ You can use the interaction ID cron job script as a template /home/acedb/xiaodon
 Criteria for getting a new WBTransgeneID are as follows:
 * The transgene object/PGID does NOT already have an WBTransgeneID
 * The transgene object/PGID is NOT flagged as FAIL 
+
+
+The script = assign_transgene_IDs.pl\\
+
+----
+
+
+What the script does :
+* looks at data from  trp_name  trp_objpap_falsepos trp_curator .  
+* Anything that exists in  trp_curator  and has neither a trp_name  nor a  trp_objpap_falsepos  gets an ID assigned by padding the joinkey to 8 digits, adding WBTransgene in front, and adding to trp_name  and  trp_name_hst .  
+* If we ever change any of those table names this script will not work properly ; interaction and protein call the "False Positive" tables 'falsepositive' instead of  objpap_falsepos
+
 
 ===Changes to OA 9/12===
 Added WBTransgeneIDs to transgene objects requiring the creation of a public_name field for the transgene (i.e., creation of trp_public_name) so that expression constructs created by the expression curator can be merged with transgene objects through postgres. \\
