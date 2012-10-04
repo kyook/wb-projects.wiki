@@ -1,10 +1,10 @@
 ==Requested changes==
 ===for WS235===
-1. Change  ...{ print OUT "Database\t\"ChemIDplus\" \"$hash{chemi}{$joinkey}\"\n"; } to 
+* Change  ...{ print OUT "Database\t\"ChemIDplus\" \"$hash{chemi}{$joinkey}\"\n"; } to 
   ...{ print OUT "Database\t\"ChemIDplus\" \"RN\" \"$hash{chemi}{$joinkey}\"\n"; }
-2. Fix SMMID print out line to read SMID-DB
-3. Dump "Molecule_use" as "Molecule_use" (this is already in the model)
-4. Dump "Paper" as "Reference" (this requires model change approval)
+* Fix SMMID print out line to read SMID-DB
+* Dump "Molecule_use" as "Molecule_use" (this is already in the model)
+* Dump "Paper" as "Reference" (this requires model change approval)
 
 ===WS234 (6/12)===
 *automate dump on Wed morning for pick up by spica at 8am.
