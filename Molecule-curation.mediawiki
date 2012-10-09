@@ -1,10 +1,26 @@
 ==Requested changes==
 ===for WS235===
+*Assign WBMoleculeIDs to all WB molecules.  
+**Add a WBMolID field to the OA between WBPaper and Public name
+**Assign WBMolIDs to all molecules based on the pgid.
+**Change the dumper on tazendra acedb/karen/Molecule/dump_molecule_ace.pl to dump the WBMolID as the Molecule name as shown below.
+
+ Molecule : "WBMolecule:00000001"
+ Public_name "beta-selinene"
+ Database "NLM_MeSH" "UID" "C087920"
+ Database "CTD"  "ChemicalID" "C087920"
+ Database "ChemIDplus"  "17066-67-0"
+ Database "ChEBI" "CHEBI_ID" "10443"
+ Database "KEGG COMPOUND" "ACCESSION_NUMBER" "C09723"
+
+
 * Change  ...{ print OUT "Database\t\"ChemIDplus\" \"$hash{chemi}{$joinkey}\"\n"; } to 
   ...{ print OUT "Database\t\"ChemIDplus\" \"RN\" \"$hash{chemi}{$joinkey}\"\n"; }
 * Fix SMMID print out line to read SMID-DB
 * Dump "Molecule_use" as "Molecule_use" (this is already in the model)
 * Dump "Paper" as "Reference" (this requires model change approval)
+
+
 
 ===WS234 (6/12)===
 *automate dump on Wed morning for pick up by spica at 8am.
