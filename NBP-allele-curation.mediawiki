@@ -128,3 +128,25 @@ B. if no allele matched :
    add date to app_filereaddate
    add WBPerson2970 to app_curator_hst
    add WBPerson2970 to app_curator
+
+==annotating NBP data through the phenotype OA==
+====Retrieve new/changed NBP characters====
+When the NBP data are entered into postgres, Mary Ann is assigned as curator.  You can retrieve all new NBP records by retrieving lines based on Mary Ann. 
+
+Or search for one of the alleles you know to be part of the new NBP phenotype batch.  Once that record is retrieved in the table, you can retrieve the remaining records by NBP date.
+
+====NBP comment of 'lethal or sterile'====
+Allele gets annotated for sterile and separately as lethal. In both phenotype remarks, put:
+-->" Classified as lethal OR sterile by the National Bioresource Project of Japan. "
+
+====NBP comment of 'homozygous viable'====
+Allele gets annotated with NOT lethal
+-->" Classified as homozygous viable by the National Bioresource Project of Japan. "
+
+====NBP comment changes to 'homozygous viable'====
+If an allele was originally classified as lethal or sterile and is now changed to homozygous viable, the new comment is only appended to one of the remarks.   
+
+You will need to retrieve the 'sterile' annotation line for that allele and check NOT for the sterile phenotype.  
+
+The phenotype remark should also be changed to 
+"Homozygous viable; originally classified as lethal or sterile by the National Bioresource Project of Japan."
