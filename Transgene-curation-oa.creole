@@ -1,14 +1,18 @@
 Transgene postgres tables: 
-
+| trp_curator|trp_coinjected (not dumped)|trp_clone (not dumped)|
 | trp_name| trp_public_name | trp_synonym | trp_summary |
 | trp_driven_by_gene | trp_reporter_product | trp_other_reporter | trp_gene |
 | trp_integration_method | trp_strain | trp_map | trp_map_person | 
 | trp_map_paper | trp_marker_for | trp_paper | trp_laboratory |
-| trp_person | trp_reporter_type | trp_rescues | trp_remark |
+| trp_person | trp_reporter_type | trp_threeutr | trp_remark |
 | trp_species | trp_driven_by_construct | trp_movie | trp_picture |
 	
-not dumped:\\
-trp_coinjection\\ trp_clone\\
+deleted:\\
+trp_rescues (deleted) \\
+
+requested for WS2237:\\
+trp_construction_summary\\
+trp_cgc_remarks
 
 ===Changes to transgene curation 10/3/12===
 Request for a nightly cron job to assign new WBTransgeneIDs
