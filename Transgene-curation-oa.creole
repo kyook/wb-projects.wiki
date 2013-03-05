@@ -1,16 +1,17 @@
 Transgene postgres tables: 
-| trp_curator|trp_coinjected (not dumped)|trp_clone (not dumped)|
+| trp_curator|trp_coinjected (not dumped)|trp_clone (not dumped)|trp_marker_for_paper|
 | trp_name| trp_public_name | trp_synonym | trp_summary |
 | trp_driven_by_gene | trp_reporter_product | trp_other_reporter | trp_gene |
 | trp_integration_method | trp_strain | trp_map | trp_map_person | 
 | trp_map_paper | trp_marker_for | trp_paper | trp_laboratory |
 | trp_person | trp_reporter_type | trp_threeutr | trp_remark |
 | trp_species | trp_driven_by_construct | trp_movie | trp_picture |
+| trp_construction_summary | trp_cgc_remarks (nodump)||
 	
 deleted:\\
 trp_rescues (deleted) \\
 
-requested for WS2237:\\
+requested for WS237:\\
 trp_construction_summary\\
 trp_cgc_remarks
 
