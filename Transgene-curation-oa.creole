@@ -7,52 +7,55 @@ Transgene postgres tables:
 | trp_person | trp_reporter_type | trp_threeutr | trp_remark |
 | trp_species | trp_driven_by_construct | trp_movie | trp_picture |
 | trp_construction_summary | trp_cgc_remarks (nodump)||
-	
-deleted:\\
-trp_rescues (deleted) \\
 
-requested for WS237:\\
-trp_construction_summary\\
-trp_cgc_remarks
+===OA and dumper changes===
+WS238:  
+*add Coinjection_marker to  dumper
 
-===Changes to transgene curation 10/3/12===
-Request for a nightly cron job to assign new WBTransgeneIDs
-Please create a cron job script to run every night at 4am to assign new WBTransgeneIDs to any row/PGID in the transgene OA that does not already have an WBTransgeneID and that meets the following criteria. 
-You can use the interaction ID cron job script as a template /home/acedb/xiaodong/assigning_interaction_ids/assign_interaction_ids.pl
+WS237:
+*added trp_construction_summary for OA and dumper\\
+*added trp_cgc_remarks for OA
 
-Criteria for getting a new WBTransgeneID are as follows:
-* The transgene object/PGID does NOT already have an WBTransgeneID
-* The transgene object/PGID is NOT flagged as FAIL 
+WS229:
+*Added trp_public_name
+WBTransgeneIDs to transgene objects requiring the creation of a public_name field for the transgene so that expression constructs created by the expression curator can be merged with transgene objects through postgres. \\
+This presents two possible problems as, WBTransgeneIDs need to be unique, so it is necessary to make sure when duplicating lines in the OA that the IDs are adjusted to be unique. Two periodic checks can be made to make sure this process is working smoothly: \\
+**1. Find all objects missing WBTransgeneIDs:**\\
+SELECT * FROM trp_curator WHERE joinkey NOT IN (SELECT joinkey FROM trp_name);\\
+**2. Find all objects with the same WBTransgeneID:**\\
+SELECT trp_name, COUNT(*) AS count FROM trp_name GROUP BY trp_name HAVING COUNT(*) > 1;\\
 
-
+*added nightly cron job to assign new WBTransgeneIDs\\
+Yook cronjobs on tazendra, log on as acedb then crontab -e to see the cronjobs.\\
 The script = \\
 0 4 * * * /home/acedb/karen/transgene/assign_transgene_IDs.pl\\
 If it shouldn't run, log on to tazendra as acedb and comment it out.
 
-----
-
+cron job runs every night at 4am to assign new WBTransgeneIDs to any row/PGID in the transgene OA that does not already have an WBTransgeneID and that meets the following criteria. \\
+Criteria for getting a new WBTransgeneID are as follows:
+* The transgene object/PGID does NOT already have an WBTransgeneID
+* The transgene object/PGID is NOT flagged as FAIL 
+n.b. this script is based on the interaction ID cron job script\\
+ /home/acedb/xiaodong/assigning_interaction_ids/assign_interaction_ids.pl
 
 What the script does :
 * looks at data from  trp_name  trp_objpap_falsepos trp_curator .  
 * Anything that exists in  trp_curator  and has neither a trp_name  nor a  trp_objpap_falsepos  gets an ID assigned by padding the joinkey to 8 digits, adding WBTransgene in front, and adding to trp_name  and  trp_name_hst .  
 * If we ever change any of those table names this script will not work properly ; interaction and protein call the "False Positive" tables 'falsepositive' instead of  objpap_falsepos
 
+WS???:
+*deleted trp_rescues table\\
 
-===Changes to OA 9/12===
-Added WBTransgeneIDs to transgene objects requiring the creation of a public_name field for the transgene (i.e., creation of trp_public_name) so that expression constructs created by the expression curator can be merged with transgene objects through postgres. \\
-This presents two possible problems as, WBTransgeneIDs need to be unique, so it is necessary to make sure when duplicating lines in the OA that the IDs are adjusted to be unique. Two periodic checks can be made to make sure this process is working smoothly: \\
-1. Find all objects missing WBTransgeneIDs: SELECT * FROM trp_curator WHERE joinkey NOT IN (SELECT joinkey FROM trp_name);\\
-2. Find all objects with the same WBTransgeneID: SELECT trp_name, COUNT(*) AS count FROM trp_name GROUP BY trp_name HAVING COUNT(*) > 1;\\
-===Changes to OA 5/15/11===
-**1. Change the 'Rescues' field to a variation list, not gene list and move to top of tab 2**\\
-*//There are 33 genes that you'd have to change, you'd have to remove them, then change the type to variation, and then you could add them again.//
+WS227:\\
+1. Change the 'Rescues' field to a variation list, not gene list and move to top of tab 2**\\
+**//There are 33 genes that you'd have to change, you'd have to remove them, then change the type to variation, and then you could add them again.//
 **just get rid of them (it is fine that they are stored in a backup). I will start from scratch from now on with variations.
 * //I can easily delete them from the datatable and the history table, if
 that's what you want (please confirm)//
 ** Consider it confirmed
 *** //Removed from postgres, changed to variation, moved to tab2.//
 
-**2. change "Location" to "Laboratory" with corresponding changes in the dumper**\\
+2. change "Location" to "Laboratory" with corresponding changes in the dumper**\\
 * //You mean the Label and the .ace tag ?  When should we do that, I mean, it will go in before the next upload ? //
 ** yes
 * //Or do we need model approval first ?  //
@@ -67,42 +70,41 @@ and forth questions)//
 ** /home/acedb/wen/phenote_transgene/transgene_dump_ace.pl    --you can also see [[Transgene.ace dumper]]
 *** //Changed OA label and dumper and postgres table to trp_laboratory//
 
-**3. Change "Integrated_by" to "Integration_method"**\\
+3. Change "Integrated_by" to "Integration_method"**\\
 *//OA Label + .ace tag ?//
 ** yes, both
 * //Will do in future OA -- done, changed table to trp_integration_method//
 
-
-**4. Remove the value "not_integrated from the drop down list"**
+4. Remove the value "not_integrated from the drop down list"**
 *//Once you remove the data we can do it, once removed you won't be able to query it.//
 **I won't need to query it as it is a value that is based on the 'Ex' in the name of the transgene, so I can query all 'Extrachromosomal' by virtue of the transgene name.
 *//You'll need to query it to remove the 2951, let me know when you're
 done.  Karen did it, I've removed it -- J//
 
-**5. Add values of "MMS mutagenesis" and "Single copy insertion" to the drop down list for  'Integration_method'**\\
+5. Add values of "MMS mutagenesis" and "Single copy insertion" to the drop down list for  'Integration_method'**\\
 *//We can do that. (make sure the case is correct)//
 **Case is now correct.
 *//Ok -- added values//
 
-**6. Add a field 'Reporter type' with a drop down list containing values "Transcriptional fusion" and "Translational fusion" add field to bottom of tab 1 above 'Remark'**\\
+6. Add a field 'Reporter type' with a drop down list containing values "Transcriptional fusion" and "Translational fusion" add field to bottom of tab 1 above 'Remark'**\\
 *//We'll do that (a wiki would be good, the models wiki doesn't have all these changes)//
 **The new models does.  The line is 'Reporter_type' ?Text
 *//Sorry, I meant a wiki on these proposed changes.  Also, confirm case, but will assume it's correct.//
 **the cases are correct. 
 ***//added table trp_reporter_type***
 
-**7. Add Person evidence multi-ontology field to tab three below paper**\\
+7. Add Person evidence multi-ontology field to tab three below paper**\\
 * //Same//
 ** Shoot, you are right,  please add it, don't dump it yet,  and I will request it from Paul.
 *// will do (all together when all is clear)//
 ***//added table trp_person and changed trp_reference to trp_paper//***
 
-**8. Move Remark field to bottom of tab one**\\
+8. Move Remark field to bottom of tab one**\\
 * //We can do this now, but I'm hoping the future OA will finally be approved so I don't have to make all these changes in two places. -- moved//
 ** I approve the new fOA.
 *//Yay !  <party hat>//
 
-**9. Remove 'Picture' delete table in terms of transgene**\\
+9. Remove 'Picture' delete table in terms of transgene**\\
 **10. Remove 'Movie' delete table in terms of transgene**\\
 * //Easy to do, let me know when we can do it.//
 ** anytime, there are no values in these tables for transgenes.
