@@ -22,8 +22,21 @@ cron job runs Thursdays 6am and gets the file gets picked up by spica at 8am int
 
 ==2013-05 WS239==
 Changes to dumper<br/>
-- to capture Historical Gene information, to delineate and fix genes that have been merged, split, or killed.<br/>
+- to capture Historical Gene information, to delineate and fix genes that have been merged, split, or killed. The transgene.ace dumper now perform the following:<br/>
+*read postgres table gin_dead
+*Dead -> labels as dead
+*merged_into WBGene -> labeled as merged
+*split_into -> labels as split<br/>
+loops through the genes where something happened to make sure they don't also point at something else
+
+when printing the .ace tags for these tables : trp_gene , trp_threeutr , trp_driven_by_gene
+*merged -> moves gene to historical_gene + prints remark AND gene <gene> Inferred_automatically
+*dead -> moves gene to historical_gene + prints remark
+*split -> moves gene to historical_gene + prints remark AND adds error message, does not dump line
+*normal ones -> just tag + value
+
 - added in check for invalid papers, to make dumper more in sync with other dumpers<br/>
+
 
 ==2012-08 WS235==
 many changes to the script to add WBTransgeneID and a merge function to invalidate duplicate objects
