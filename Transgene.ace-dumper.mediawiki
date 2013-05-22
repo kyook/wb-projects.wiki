@@ -9,21 +9,21 @@ transgene.ace  (which is overwritten every time)
 cron job runs Thursdays 6am and gets the file gets picked up by spica at 8am into\\ /home/citace/Data_for_citace/Data_from_Karen (changed from Data_from_Wen)
 
 ==Testing Transgene.ace==
- Log into citpub@spica.caltech.edu\\
- Change write access of CitaceMinus in passwrd.wrm of wpsec \\
- Launch CitaceMinus to read in transgene.ace\\
- $ ssh -X citpub@spica.caltech.edu  #access to citpub in X windows enviroment\\
- $ cd CitaceMirror/CitaceMinuc/wspec #go to wspec dir on CitaceMinus\\
- $ vi passwd.wrm # opens access file for CitaceMinus, change citace to citpub to gain edit authorization\\
- $ cd /home/citpub/CitaceMirror/citace\\
- $ cminus #launches CitaceMinus\\
- Click Edit, if you do not see the edit button, you did not fix passwrd.wrm  correctly\\
+ Log into citpub@spica.caltech.edu
+ Change write access of CitaceMinus in passwrd.wrm of wpsec 
+ Launch CitaceMinus to read in transgene.ace
+ $ ssh -X citpub@spica.caltech.edu  #access to citpub in X windows enviroment
+ $ cd CitaceMirror/CitaceMinuc/wspec #go to wspec dir on CitaceMinus
+ $ vi passwd.wrm # opens access file for CitaceMinus, change citace to citpub to gain edit authorization
+ $ cd /home/citpub/CitaceMirror/citace
+ $ cminus #launches CitaceMinus
+ Click Edit, if you do not see the edit button, you did not fix passwrd.wrm  correctly
  Look at all gene objects, look for weird names, make sure you correct them both in postgres as well as in the transgene.ace. 
 
 ==2013-05 WS239==
-Changes to dumper\\
-- to capture Historical Gene information, to delineate and fix genes that have been merged, split, or killed.\\
-- added in check for invalid papers, to make dumper more in sync with other dumpers\\
+Changes to dumper<br/>
+- to capture Historical Gene information, to delineate and fix genes that have been merged, split, or killed.<br/>
+- added in check for invalid papers, to make dumper more in sync with other dumpers<br/>
 
 ==2012-08 WS235==
 many changes to the script to add WBTransgeneID and a merge function to invalidate duplicate objects
