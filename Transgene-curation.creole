@@ -47,6 +47,16 @@
 \\Runs: every Thursday at 4am	
 \\Written: Juancarlos
 
+[[daily_transgene_curators.pl]]
+Added 20130513 :script for identifying objects added by curators other than Karen Yook. <br/>
+0 1 * * * /home/acedb/karen/cronjobs/daily_transgene_curators.pl<br/>
+Runs daily and send e-mail from <br/>
+daily_transgene_curators.pl@tazendra.caltech.edu<br/>
+18211   WBPerson4793    2013-05-20 04:00:04.501962-07<br/>
+ 
+
+
+
 ==Interaction with other datatype pipelines==
 Transgenes are used by other datatypes:  Gene_regulation, Overexpression Phenotype, Interactions, Expr_pattern
 
