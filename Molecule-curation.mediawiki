@@ -64,7 +64,9 @@ on tazendra acedb/karen/Molecule/dump_molecule_ace.pl (also  /home/acedb/public_
 		the original source file is now Molecule.ace.20100728<br/>
 
 NOTE: Variation (strain, transgene) phenotype-molecule associations are dumped through usepackage.pl. 
-
+==mop_ tables==
+mop_cellcomp<br/>
+mop_genetarget
 == dump_molecule_ace.pl ==
  #!/usr/bin/perl -w
  
