@@ -1,13 +1,13 @@
 ==Requested changes==
 ===for WS24?===
 Add two fields/tables to the Molecule OA:
-*Field name "Cell Component target" ; Table name "mop_cctarget"
+*Field name "Cell Component target" ; Table name "mop_cellcomp"
 *Field name "Gene target"; Table name  "mop_genetarget"
 
 Both are multiple entry.
 Cell Component target should use the GO obo used in the other OA's (i.e., GO, Expresssion Pattern).
 Gene target should use the Gene list used in other OA's as well.
-Add both fields to below "Molecule Use" and "MeSH/CTD of Default" fields. 
+Add both fields between "Molecule Use" and "MeSH/CTD of Default" fields. 
 
 Do not dump these fields,  no model change requested yet- accruing data before requesting the changes.
 
