@@ -1,7 +1,7 @@
 ==Requested changes==
 ===for WS24?===
 Add two fields/tables to the Molecule OA:
-*Field name "Cell Component target" ; Table name "mop_cellcomp"
+*Field name "GO target" ; Table name "mop_gotarget"
 *Field name "Gene target"; Table name  "mop_genetarget"
 
 Both are multiple entry.
