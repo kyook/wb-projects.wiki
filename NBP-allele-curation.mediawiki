@@ -1,9 +1,18 @@
+==Script change requests==
+===20130709===
+Based on input file /home/acedb/karen/phenote/nbp_maryann/NBP_latest 
+
+*lines are overwritten with duplicate information and the curator name is changed. See allele WBVar00249376, WBVar00250863, WBVar00249691. What would be better is if app_nbp data matches data from NBP_latest for an allele, do not change anything, not even NBP file date = app_filereaddate(?) or app_curator. 
+
+*When parse_maryann.pl is run, all app_curator (and app_curator_hst) values in lines that match an allele in NBP_latest are changed to Mary Ann.  This changes curator values for lines that are also attached to a paper or person, which should not be the case. What would be better is if the script ignores lines where paper or person evidence is already present and again does not change anything for those lines. See pgid 15650 in mangolassi versus pgid 7530-7534. The curator value for pgid 15650 was changed to Mary Ann but should have not been touched. 
+
+
 ==tazendra parsing script==
  #/home/acedb/karen/phenote/nbp_maryann/parse_maryann.pl#
  !/usr/bin/perl -w
  
  #update NBP data if the allele already exists, otherwise create a new character.  2008 05 01
- #update NBP timestamp when doing udpates.  grant access to acedb account on these tables.  2008 05 02
+ #update NBP timestamp when doing updates.  grant access to acedb account on these tables.  2008 05 02
  #add filereaddate for Jolene.
  #add filereaddate updates if $found, for Jolene.  2010 04 07
  #changed for DBI.pm  2010 08 11
