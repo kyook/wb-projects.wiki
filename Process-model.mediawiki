@@ -1,5 +1,5 @@
 ===Process pages===
-[[http://sites.google.com/site/wbprocesses/|wbprocesses]](google site)
+[https://sites.google.com/site/wbprocesses/home]  (google site)
 ===WS233 process model===
 
  ?WBProcess     
